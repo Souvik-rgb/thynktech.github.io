@@ -4,51 +4,224 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Facility &amp; Controls – ThynkTech Automation</title>
+  <meta name="description" content="Embedded ESP32, Python, relay load automation, and environmental telemetry for homes, offices, labs, and light facilities." />
   <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
   <link rel="icon" href="/logo.png" type="image/png" />
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    :root {
+      --bg-black: #0b0d0c;
+      --surface-dark: #141816;
+      --olive: #4b5320;
+      --olive-light: #a3b15b;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #dc2626;
+    }
+    body {
+      background-color: var(--bg-black);
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    .border-olive { border-color: var(--olive); }
+    .text-olive-light { color: var(--olive-light); }
+
+    .hero-3d-grid {
+      background-color: #0b0d0c;
+      background-image:
+        linear-gradient(135deg, rgba(11,13,12,0.94) 0%, rgba(36,41,20,0.82) 55%, rgba(59,13,13,0.88) 100%),
+        linear-gradient(to right, rgba(107,116,54,0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(185,28,28,0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .btn-3d-red {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      box-shadow: 0 4px 0 #450a0a, 0 10px 20px rgba(185, 28, 28, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-3d-red:hover { transform: translateY(-2px); }
+    .btn-3d-red:active { transform: translateY(3px); box-shadow: 0 1px 0 #450a0a; }
+
+    .tilt-wrap { perspective: 900px; }
+    .card-3d {
+      background: linear-gradient(160deg, #1a201d 0%, #101311 100%);
+      border: 1px solid rgba(107, 116, 54, 0.72);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .card-3d:hover { border-color: #dc2626; }
+    .depth-layer { transform: translateZ(16px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-wrap, .card-3d { transform: none !important; transition: none !important; }
+    }
+  </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased min-h-screen flex flex-col">
   <header class="bg-black border-b border-olive sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
       <a href="/index.html" class="flex items-center space-x-3">
         <img src="/logo.png" alt="ThynkTech Logo" class="h-9 w-auto rounded" />
         <span class="font-bold text-white">ThynkTech <span class="text-olive-light">Automation</span></span>
       </a>
-      <a href="/index.html#contact" class="bg-crimson text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
+      <div class="flex items-center gap-4">
+        <a href="/index.html#services" class="text-sm text-gray-300 hover:text-white transition hidden sm:inline">All Services</a>
+        <a href="/index.html#contact" class="btn-3d-red text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-14 space-y-10">
-    <section class="p-8 rounded-2xl border border-olive" style="background: linear-gradient(135deg, #0b0d0c 0%, #242914 60%, #3b0d0d 100%);">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-12 space-y-12">
+    <section class="hero-3d-grid p-8 sm:p-10 rounded-2xl border border-olive">
       <p class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">Service · Light Facilities</p>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Smart Facility &amp; Controls</h1>
-      <p class="text-gray-200 max-w-2xl">Embedded ESP32, Python, and connected monitoring solutions for offices, labs, and light facilities.</p>
+      <p class="text-gray-200 max-w-2xl mb-6">
+        Embedded ESP32, Python, and connected monitoring solutions for homes, offices, labs, and light facilities.
+      </p>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-full bg-black/70 border border-olive text-olive-light">ESP32 &amp; Relays</span>
+        <span class="px-3 py-1.5 rounded-full bg-black/70 border border-olive text-white">Pump &amp; Tank Logic</span>
+        <span class="px-3 py-1.5 rounded-full bg-black/70 border border-red-700 text-red-300">Local Dashboards</span>
+      </div>
     </section>
 
     <section class="grid md:grid-cols-3 gap-6">
-      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
-        <h2 class="font-bold text-white mb-2">Load &amp; Pump Automation</h2>
-        <p class="text-sm text-gray-300">Automated schedules, level sensing, and dry-run protection.</p>
+      <div class="tilt-wrap">
+        <div class="card-3d p-6 rounded-xl h-full">
+          <div class="depth-layer">
+            <p class="text-xs font-bold uppercase text-red-400 mb-1">01 · Loads</p>
+            <h2 class="font-bold text-white text-lg mb-2">Load &amp; Pump Automation</h2>
+            <p class="text-sm text-gray-300">Automated schedules, level sensing, and dry-run protection.</p>
+          </div>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
-        <h2 class="font-bold text-white mb-2">Environmental Telemetry</h2>
-        <p class="text-sm text-gray-300">Temperature, humidity, and power alerts accessible from local dashboards.</p>
+
+      <div class="tilt-wrap">
+        <div class="card-3d p-6 rounded-xl h-full">
+          <div class="depth-layer">
+            <p class="text-xs font-bold uppercase text-olive-light mb-1">02 · Telemetry</p>
+            <h2 class="font-bold text-white text-lg mb-2">Environmental Telemetry</h2>
+            <p class="text-sm text-gray-300">Temperature, humidity, and power alerts accessible from local dashboards.</p>
+          </div>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
-        <h2 class="font-bold text-white mb-2">Serviceable Hardware</h2>
-        <p class="text-sm text-gray-300">Modular enclosures and documented wiring for straightforward maintenance.</p>
+
+      <div class="tilt-wrap">
+        <div class="card-3d p-6 rounded-xl h-full">
+          <div class="depth-layer">
+            <p class="text-xs font-bold uppercase text-red-400 mb-1">03 · Hardware</p>
+            <h2 class="font-bold text-white text-lg mb-2">Serviceable Hardware</h2>
+            <p class="text-sm text-gray-300">Modular enclosures and documented wiring for straightforward maintenance.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="p-6 rounded-xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: #241212;">
-      <div>
-        <h2 class="text-lg font-bold text-red-400">Planning a facility upgrade?</h2>
-        <p class="text-sm text-gray-200">Reach out for hardware recommendations and wiring scope.</p>
+    <section aria-labelledby="proof-heading" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-olive-light font-semibold">Proof of Work</p>
+          <h2 id="proof-heading" class="text-2xl font-bold text-white">Bench &amp; Facility Build Evidence</h2>
+        </div>
+        <p class="text-xs text-gray-400">Representative hardware &amp; control scopes</p>
       </div>
-      <a href="/index.html#contact" class="bg-crimson text-white font-semibold px-5 py-2.5 rounded-lg text-center">Get in Touch</a>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-white">Fail-Safe</p>
+          <p class="text-xs text-gray-400">Manual switch override</p>
+        </div>
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-olive-light">Isolated I/O</p>
+          <p class="text-xs text-gray-400">Opto &amp; relay protection</p>
+        </div>
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-red-400">Live Alerts</p>
+          <p class="text-xs text-gray-400">Level &amp; power thresholds</p>
+        </div>
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-white">Pinout Map</p>
+          <p class="text-xs text-gray-400">Wiring &amp; BOM handover</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="tilt-wrap">
+          <div class="card-3d p-6 rounded-xl h-full flex flex-col justify-between">
+            <div class="depth-layer space-y-2">
+              <p class="text-xs font-bold uppercase text-red-400">Case 01 · Water &amp; Sump Control</p>
+              <h3 class="font-bold text-white text-lg">Dual-Level Pump Controller</h3>
+              <p class="text-sm text-gray-300">Automated overhead tank fill with low-water cutoff and contactor interlocks.</p>
+            </div>
+            <p class="text-xs text-olive-light mt-4 pt-3 border-t border-olive/40">Deliverable: Enclosure layout, sensor wiring guide</p>
+          </div>
+        </article>
+
+        <article class="tilt-wrap">
+          <div class="card-3d p-6 rounded-xl h-full flex flex-col justify-between">
+            <div class="depth-layer space-y-2">
+              <p class="text-xs font-bold uppercase text-olive-light">Case 02 · Room &amp; Lab Nodes</p>
+              <h3 class="font-bold text-white text-lg">ESP32 Scene &amp; Load Box</h3>
+              <p class="text-sm text-gray-300">Scheduled lighting and equipment relays that keep working if cloud links drop.</p>
+            </div>
+            <p class="text-xs text-olive-light mt-4 pt-3 border-t border-olive/40">Deliverable: Firmware backup, local UI notes</p>
+          </div>
+        </article>
+
+        <article class="tilt-wrap">
+          <div class="card-3d p-6 rounded-xl h-full flex flex-col justify-between">
+            <div class="depth-layer space-y-2">
+              <p class="text-xs font-bold uppercase text-red-400">Case 03 · Cabinet Monitoring</p>
+              <h3 class="font-bold text-white text-lg">Thermal &amp; Power Watchdog</h3>
+              <p class="text-sm text-gray-300">Tracks ambient enclosure temperature and supply anomalies for small offices.</p>
+            </div>
+            <p class="text-xs text-olive-light mt-4 pt-3 border-t border-olive/40">Deliverable: Calibration sheet, spare-parts BOM</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="p-6 sm:p-8 rounded-2xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-5" style="background: linear-gradient(135deg, #2b1111 0%, #140b0b 100%);">
+      <div>
+        <h2 class="text-xl font-bold text-red-400 mb-1">Planning a facility upgrade?</h2>
+        <p class="text-sm text-gray-200">
+          Call <a href="tel:+918167311829" class="underline hover:text-white">+91 8167311829</a> or email
+          <a href="mailto:thynktech.automation.solutions@gmail.com" class="text-olive-light underline hover:text-white">thynktech.automation.solutions@gmail.com</a>
+        </p>
+      </div>
+      <a href="/index.html#contact" class="btn-3d-red text-white font-semibold px-6 py-3 rounded-lg text-center whitespace-nowrap">
+        Get in Touch
+      </a>
     </section>
   </main>
+
+  <footer class="bg-black border-t border-olive text-gray-400 py-6 px-4 text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 ThynkTech Automation Solutions.</p>
+      <div class="flex items-center space-x-5">
+        <a href="/index.html" class="hover:text-white">Home</a>
+        <a href="/industrial-automation.html" class="hover:text-white">Industrial</a>
+        <a href="/iot-monitoring.html" class="hover:text-white">IoT &amp; SCADA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-wrap').forEach((wrap) => {
+        const card = wrap.querySelector('.card-3d');
+        if (!card) return;
+        wrap.addEventListener('mousemove', (e) => {
+          const r = wrap.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+        });
+        wrap.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+      });
+    })();
+  </script>
 </body>
 </html>
