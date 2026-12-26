@@ -18,6 +18,7 @@
       --accent-red: #b91c1c;
       --accent-red-hover: #dc2626;
     }
+    html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg-black);
       color: #f4f4f5;
@@ -25,6 +26,20 @@
     }
     .border-olive { border-color: var(--olive); }
     .text-olive-light { color: #a3b15b; }
+
+    /* Scroll Progress Bar */
+    .scroll-bar-3d {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #6b7436 0%, #dc2626 100%);
+      z-index: 50;
+      pointer-events: none;
+    }
 
     /* 3D Isometric Grid Backdrop */
     .hero-3d-grid {
@@ -68,6 +83,7 @@
     /* 3D Tilt Cards */
     .tilt-wrap {
       perspective: 900px;
+      will-change: transform;
     }
     .card-3d {
       background: linear-gradient(160deg, #1a201d 0%, #101311 100%);
@@ -87,9 +103,66 @@
     .depth-layer {
       transform: translateZ(22px);
     }
+
+    /* Scroll-Scrubbed 3D Exploded Control Stack */
+    .scroll-3d-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .rig-assembly {
+      position: relative;
+      width: 270px;
+      height: 170px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transform: rotateX(56deg) rotateZ(-34deg);
+      transition: transform 0.08s linear;
+    }
+    .rig-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 1px solid rgba(163, 177, 91, 0.7);
+      background: rgba(20, 24, 22, 0.9);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .rig-layer--io {
+      transform: translateZ(calc(var(--explode, 0) * -46px));
+      border-color: rgba(107, 116, 54, 0.75);
+    }
+    .rig-layer--logic {
+      transform: translateZ(calc(24px + var(--explode, 0) * 6px));
+      background: rgba(36, 41, 20, 0.94);
+    }
+    .rig-layer--iot {
+      transform: translateZ(calc(48px + var(--explode, 0) * 58px));
+      border-color: rgba(220, 38, 38, 0.85);
+      background: rgba(45, 18, 18, 0.94);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rig-assembly,
+      .rig-layer,
+      .tilt-wrap,
+      .card-3d {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="font-sans antialiased">
+  <div id="scrollBar3d" class="scroll-bar-3d" aria-hidden="true"></div>
+
   <!-- Header -->
   <header class="bg-black border-b border-olive sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -101,6 +174,7 @@
       </a>
       <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-300">
         <a href="#pillars" class="hover:text-red-400 transition">Domains</a>
+        <a href="#scroll-rig" class="hover:text-red-400 transition">3D Stack</a>
         <a href="#services" class="hover:text-red-400 transition">Services</a>
         <a href="#process" class="hover:text-red-400 transition">How We Work</a>
         <a href="#contact" class="hover:text-red-400 transition">Request Quote</a>
@@ -127,6 +201,33 @@
         <a href="tel:+918167311829" class="btn-3d-olive text-white font-semibold px-7 py-3 rounded-lg">
           Book a Free Technical Audit
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Linked 3D Exploded Control Stack -->
+  <section id="scroll-rig" class="py-12 px-4 border-b border-olive bg-black scroll-3d-stage">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-red-400 mb-2">Scroll-Scrubbed 3D Layers</p>
+        <h2 class="text-2xl font-bold text-white mb-2">Exploded Control Stack</h2>
+        <p class="text-sm text-gray-300">
+          Scroll down to separate field I/O, PLC/relay logic, and IoT telemetry—matching how we wire plants, homes, and connected nodes.
+        </p>
+      </div>
+      <div class="rig-assembly" id="rigAssembly" style="--explode: 0;">
+        <div class="rig-layer rig-layer--io">
+          <span class="text-olive-light">01 · Field I/O</span>
+          <span class="text-gray-300">Sensors / Loads</span>
+        </div>
+        <div class="rig-layer rig-layer--logic">
+          <span class="text-white">02 · Control Core</span>
+          <span class="text-olive-light">PLC / ESP32</span>
+        </div>
+        <div class="rig-layer rig-layer--iot">
+          <span class="text-red-300">03 · Telemetry</span>
+          <span class="text-white">SCADA / MQTT</span>
+        </div>
       </div>
     </div>
   </section>
@@ -287,4 +388,93 @@
       </p>
       <form action="mailto:thynktech.automation.solutions@gmail.com" method="post" enctype="text/plain" class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
-          <input type="text" name="name"
+          <input type="text" name="name" required placeholder="Your Name / Company" class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg focus:outline-none focus:border-red-500" />
+          <input type="email" name="email" required placeholder="Work / Personal Email" class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg focus:outline-none focus:border-red-500" />
+        </div>
+        <select name="category" class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg focus:outline-none focus:border-red-500">
+          <option value="Industrial Automation">Industrial Automation (PLC / HMI / Panels)</option>
+          <option value="Home Automation">Home Automation (Smart Relays / ESP32 / Loads)</option>
+          <option value="IoT & Telemetry">IoT &amp; Telemetry (SCADA / Sensors / Dashboards)</option>
+          <option value="Custom Robotics">Custom Robotics &amp; Test Cells</option>
+        </select>
+        <textarea name="requirements" required placeholder="Share hardware specs, room/line count, target cycle time, or issue..." class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg h-32 focus:outline-none focus:border-red-500"></textarea>
+        <button type="submit" class="btn-3d-red text-white font-semibold px-7 py-3 rounded-lg">
+          Send Inquiry
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-olive text-gray-400 py-8 px-4 text-center text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 ThynkTech Automation Solutions. All rights reserved.</p>
+      <div class="flex items-center space-x-5">
+        <a href="https://github.com/Souvik-rgb/thynktech.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a>
+        <a href="mailto:thynktech.automation.solutions@gmail.com" class="hover:text-white">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rig = document.getElementById('rigAssembly');
+      const scrollBar = document.getElementById('scrollBar3d');
+      const depthEls = Array.from(document.querySelectorAll('.tilt-wrap'));
+
+      if (!reduced) {
+        let ticking = false;
+        const updateScroll3D = () => {
+          const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+
+          if (scrollBar) {
+            scrollBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+          }
+
+          if (rig) {
+            const explode = Math.min(1, window.scrollY / 520);
+            const rotX = 56 - progress * 18;
+            const rotZ = -34 + progress * 48;
+            rig.style.setProperty('--explode', explode.toFixed(3));
+            rig.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+          }
+
+          depthEls.forEach((el, idx) => {
+            const rect = el.getBoundingClientRect();
+            const centerOffset = (rect.top + rect.height * 0.5 - window.innerHeight * 0.5) / window.innerHeight;
+            const clamped = Math.max(-1, Math.min(1, centerOffset));
+            const lift = (1 - Math.abs(clamped)) * (idx % 2 === 0 ? 14 : 8);
+            el.style.transform = `translate3d(0, ${(clamped * -12).toFixed(1)}px, ${lift.toFixed(1)}px)`;
+          });
+
+          ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateScroll3D);
+          }
+        }, { passive: true });
+        updateScroll3D();
+      }
+
+      depthEls.forEach((wrap) => {
+        const card = wrap.querySelector('.card-3d');
+        if (!card || reduced) return;
+        wrap.addEventListener('mousemove', (e) => {
+          const r = wrap.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
+        });
+        wrap.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
