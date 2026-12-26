@@ -3,161 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IoT & Monitoring | Thynk Tech</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #f9f9f9;
-      --text-color: #333;
-      --header-bg: #001f3f;
-      --header-text: white;
-      --card-bg: white;
-      --button-bg: #001f3f;
-      --button-hover: #003366;
-    }
-    [data-theme="dark"] {
-      --bg-color: #111;
-      --text-color: #eee;
-      --header-bg: #000;
-      --header-text: #fff;
-      --card-bg: #1c1c1c;
-      --button-bg: #444;
-      --button-hover: #666;
-    }
-    body {
-      font-family: 'Outfit', sans-serif;
-      margin: 0;
-      padding: 0;
-      background: var(--bg-color);
-      color: var(--text-color);
-    }
-    header, footer {
-      background: var(--header-bg);
-      color: var(--header-text);
-      padding: 1rem;
-      text-align: center;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .branding {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo {
-      max-width: 50px;
-    }
-    .brand-name {
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-    a {
-      color: var(--header-text);
-      text-decoration: none;
-      margin-left: auto;
-    }
-    a:hover {
-      color: #ffdc00;
-    }
-    .theme-toggle {
-      margin-left: 1rem;
-      background: none;
-      border: 1px solid var(--header-text);
-      color: var(--header-text);
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    section {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    h2, h3 {
-      color: var(--text-color);
-    }
-    .carousel {
-      overflow: hidden;
-      width: 100%;
-      margin: 1rem 0;
-    }
-    .carousel-track {
-      display: flex;
-      gap: 10px;
-      animation: scroll-left 20s linear infinite;
-    }
-    .carousel video {
-      width: 300px;
-      height: auto;
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-    @keyframes scroll-left {
-      from { transform: translateX(0); }
-      to { transform: translateX(-100%); }
-    }
-  </style>
+  <title>SCADA &amp; IIoT Telemetry – ThynkTech Automation</title>
+  <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
 </head>
-<body>
-  <header>
-    <div class="branding">
-      <img src="logo.png" alt="Thynk Tech Logo" class="logo">
-      <div class="brand-name">Thynk Tech Automation</div>
+<body class="font-sans antialiased">
+  <header class="bg-black border-b border-olive sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/index.html" class="flex items-center space-x-3">
+        <img src="/logo.png" alt="ThynkTech Logo" class="h-9 w-auto rounded" />
+        <span class="font-bold text-white">ThynkTech <span class="text-olive-light">Automation</span></span>
+      </a>
+      <a href="/index.html#contact" class="bg-crimson text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
     </div>
-    <a href="index.html">Back to Home</a>
-    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
-  </header>  <section>
-    <h2>IoT & Monitoring Solutions</h2>
-    <p>We create IoT-based systems that monitor, analyze, and report live data from sensors, equipment, and environments. Whether it’s environmental monitoring or remote industrial tracking, our cloud-connected platforms keep you informed and in control.</p>
-  </section>  <section>
-    <h3>Environment Sensors & Alerts</h3>
-    <p>Measure temperature, humidity, air quality, and more with real-time dashboards and threshold-based alerts.</p>
-    <div class="carousel">
-      <div class="carousel-track">
-        <video autoplay muted loop playsinline><source src="videos/env1.mp4" type="video/mp4"></video>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-14 space-y-10">
+    <section class="p-8 rounded-2xl border border-olive" style="background: linear-gradient(135deg, #0b0d0c 0%, #242914 60%, #3b0d0d 100%);">
+      <p class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">Service · Visibility &amp; Data</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">SCADA &amp; IIoT Telemetry</h1>
+      <p class="text-gray-200 max-w-2xl">Real-time line visibility, alarm tracking, and energy/OEE monitoring across plant assets.</p>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">OEE &amp; Downtime Logs</h2>
+        <p class="text-sm text-gray-300">Track stop reasons, shift counts, and cycle trends without manual sheets.</p>
       </div>
-    </div><h3>Asset & Machine Tracking</h3>
-<p>Track assets and monitor industrial machines in real-time to predict failures and minimize downtime.</p>
-<div class="carousel">
-  <div class="carousel-track">
-    <video autoplay muted loop playsinline><source src="videos/tracker1.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline><source src="videos/tracker2.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline><source src="videos/tracker3.mp4" type="video/mp4"></video>
-  </div>
-</div>
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">Alarm Escalation</h2>
+        <p class="text-sm text-gray-300">Surface critical temperature, pressure, or trip alerts before scrap builds up.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">Protocol Bridges</h2>
+        <p class="text-sm text-gray-300">Connect field controllers via Modbus, OPC, MQTT, and local dashboards.</p>
+      </div>
+    </section>
 
-<h3>Cloud Dashboard & Analytics</h3>
-<p>Access sensor and device data from anywhere. Visualize patterns and generate actionable insights with interactive dashboards.</p>
-<div class="carousel">
-  <div class="carousel-track">
-    <video autoplay muted loop playsinline><source src="videos/cloud1.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline><source src="videos/cloud2.mp4" type="video/mp4"></video>
-    <video autoplay muted loop playsinline><source src="videos/cloud3.mp4" type="video/mp4"></video>
-  </div>
-</div>
-
-  </section>  <footer>
-    <p>&copy; 2025 Thynk Tech Automation. All rights reserved.</p>
-  </footer>  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme) {
-        document.documentElement.setAttribute("data-theme", savedTheme);
-      }
-    });
-    function toggleTheme() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
-      const newTheme = current === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-    }
-  </script></body>
-  </html>
+    <section class="p-6 rounded-xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: #241212;">
+      <div>
+        <h2 class="text-lg font-bold text-red-400">Want live visibility across existing PLCs?</h2>
+        <p class="text-sm text-gray-200">We can scope a non-intrusive telemetry pilot.</p>
+      </div>
+      <a href="/index.html#contact" class="bg-crimson text-white font-semibold px-5 py-2.5 rounded-lg text-center">Discuss Pilot</a>
+    </section>
+  </main>
+</body>
+</html>
