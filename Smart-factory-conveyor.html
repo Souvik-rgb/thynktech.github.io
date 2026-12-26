@@ -1,113 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Factory Conveyor | Thynk Tech</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #f9f9f9;
-      --text-color: #333;
-      --header-bg: #001f3f;
-      --header-text: white;
-    }
-    [data-theme="dark"] {
-      --bg-color: #111;
-      --text-color: #eee;
-      --header-bg: #000;
-      --header-text: #fff;
-    }
-    body {
-      font-family: 'Outfit', sans-serif;
-      margin: 0;
-      padding: 0;
-      background: var(--bg-color);
-      color: var(--text-color);
-    }
-    header, footer {
-      background: var(--header-bg);
-      color: var(--header-text);
-      padding: 1rem;
-      text-align: center;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .branding {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo {
-      max-width: 50px;
-    }
-    .brand-name {
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-    a {
-      color: var(--header-text);
-      text-decoration: none;
-    }
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--header-text);
-      color: var(--header-text);
-      padding: 5px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    section {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    h1 {
-      font-size: 2rem;
-    }
-    video, img {
-      width: 100%;
-      max-width: 800px;
-      margin: 1rem 0;
-      border-radius: 8px;
-      display: block;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conveyor &amp; Process Lines – ThynkTech Automation</title>
+  <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
 </head>
-<body>
-  <header>
-    <div class="branding">
-      <img src="logo.png" alt="Logo" class="logo">
-      <div class="brand-name">Thynk Tech Automation</div>
+<body class="font-sans antialiased">
+  <header class="bg-black border-b border-olive sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/index.html" class="flex items-center space-x-3">
+        <img src="/logo.png" alt="ThynkTech Logo" class="h-9 w-auto rounded" />
+        <span class="font-bold text-white">ThynkTech <span class="text-olive-light">Automation</span></span>
+      </a>
+      <a href="/index.html#contact" class="bg-crimson text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
     </div>
-    <a href="index.html">Back to Home</a>
-    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
-  </header>  <section>
-    <h1>Smart Factory Conveyor</h1>
-    <p>This project features a PLC-controlled conveyor system used in industrial automation environments. It includes sensor-triggered stop mechanisms and real-time web monitoring for operational visibility and control. Ideal for smart manufacturing lines.</p><video autoplay muted loop controls>
-  <source src="videos/conveyor-demo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+  </header>
 
-  </section>  <footer>
-    <p>&copy; 2025 Thynk Tech Automation. All rights reserved.</p>
-  </footer>  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme) {
-        document.documentElement.setAttribute("data-theme", savedTheme);
-      }
-    });
-    function toggleTheme() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
-      const newTheme = current === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-    }
-  </script></body>
+  <main class="max-w-5xl mx-auto px-4 py-14 space-y-10">
+    <section class="p-8 rounded-2xl border border-olive" style="background: linear-gradient(135deg, #0b0d0c 0%, #242914 60%, #3b0d0d 100%);">
+      <p class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">Service · Material Flow</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Conveyor &amp; Process Lines</h1>
+      <p class="text-gray-200 max-w-2xl">Sensors, variable-frequency drives, sorting logic, and automated sequences tuned for cycle-time consistency.</p>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">Zone &amp; Accumulation Control</h2>
+        <p class="text-sm text-gray-300">Photoelectric/proximity sensing to prevent jams and buffer bottlenecks.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">Drive &amp; Speed Sync</h2>
+        <p class="text-sm text-gray-300">Smooth ramp profiles, torque monitoring, and multi-stage conveyor coordination.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">Floor Safety Integration</h2>
+        <p class="text-sm text-gray-300">E-stop chains, light curtains, and guard interlocks aligned with plant rules.</p>
+      </div>
+    </section>
+
+    <section class="p-6 rounded-xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: #241212;">
+      <div>
+        <h2 class="text-lg font-bold text-red-400">Bottlenecks on your packaging or transfer line?</h2>
+        <p class="text-sm text-gray-200">Share throughput targets for a feasibility review.</p>
+      </div>
+      <a href="/index.html#contact" class="bg-crimson text-white font-semibold px-5 py-2.5 rounded-lg text-center">Request Audit</a>
+    </section>
+  </main>
+</body>
 </html>
