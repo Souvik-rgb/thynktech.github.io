@@ -115,7 +115,7 @@
         <p class="text-xs uppercase tracking-widest text-red-400 font-semibold">Three.js Joint Kinematics</p>
         <h2 id="jog-heading" class="text-2xl font-bold text-white">Scroll-Linked Robot Arm Rig</h2>
         <p class="text-sm text-gray-300">
-          Scroll to articulate the base turret, shoulder pitch, elbow bend, and tool jaw across a pick-and-place stroke.
+          Scroll to articulate the base turret, shoulder pitch, elbow bend, and self-leveling wrist across a pick-and-place stroke.
         </p>
         <div class="grid grid-cols-3 gap-2 text-center pt-1">
           <div class="p-2.5 rounded-lg bg-black/70 border border-olive">
@@ -123,7 +123,7 @@
             <p id="j1Readout" class="text-sm font-bold text-olive-light">+0.0°</p>
           </div>
           <div class="p-2.5 rounded-lg bg-black/70 border border-olive">
-            <p class="text-[11px] text-gray-400 uppercase">J2 Elbow</p>
+            <p class="text-[11px] text-gray-400 uppercase">J2 Shoulder</p>
             <p id="j2Readout" class="text-sm font-bold text-white">+0.0°</p>
           </div>
           <div class="p-2.5 rounded-lg bg-black/70 border border-red-700">
@@ -139,7 +139,7 @@
         </div>
       </div>
 
-      <div id="robotCanvasWrap" aria-label="Interactive Three.js robotic arm joint rig"></div>
+      <div id="robotCanvasWrap" aria-label="Interactive Three.js industrial robotic arm rig"></div>
     </section>
 
     <section class="grid md:grid-cols-3 gap-6">
@@ -276,103 +276,169 @@
 
     if (wrap) {
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.1, 100);
-      camera.position.set(5.6, 4.2, 6.8);
-      camera.lookAt(0, 1.55, 0);
+      const camera = new THREE.PerspectiveCamera(36, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.1, 100);
+      camera.position.set(5.4, 3.8, 6.4);
+      camera.lookAt(0, 1.45, 0);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.shadowMap.enabled = true;
       wrap.appendChild(renderer.domElement);
 
-      scene.add(new THREE.AmbientLight(0xdbe4c8, 0.9));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
-      keyLight.position.set(5, 8, 4);
+      scene.add(new THREE.AmbientLight(0xe5ecd5, 0.8));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+      keyLight.position.set(5, 9, 6);
       scene.add(keyLight);
-      const redRim = new THREE.PointLight(0xdc2626, 3.2, 12);
-      redRim.position.set(-3, 2.5, 3);
+
+      const fillLight = new THREE.DirectionalLight(0xa3b15b, 0.9);
+      fillLight.position.set(-6, 4, -2);
+      scene.add(fillLight);
+
+      const redRim = new THREE.PointLight(0xdc2626, 4.0, 14);
+      redRim.position.set(-2.5, 2.2, 3.5);
       scene.add(redRim);
 
-      const grid = new THREE.GridHelper(7, 14, 0x6b7436, 0x262b22);
-      scene.add(grid);
+      scene.add(new THREE.GridHelper(7, 14, 0x6b7436, 0x1f241c));
 
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1c211e, metalness: 0.65, roughness: 0.35 });
-      const oliveMat = new THREE.MeshStandardMaterial({ color: 0x5c6728, metalness: 0.5, roughness: 0.4 });
-      const redMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.45, roughness: 0.35 });
+      const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1b201e, metalness: 0.72, roughness: 0.32 });
+      const olivePaint = new THREE.MeshStandardMaterial({ color: 0x5c6728, metalness: 0.35, roughness: 0.42 });
+      const redAccent = new THREE.MeshStandardMaterial({ color: 0xc81e1e, metalness: 0.45, roughness: 0.32 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 0.88, roughness: 0.2 });
 
-      const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.0, 0.35, 24), darkMat);
-      pedestal.position.y = 0.175;
-      scene.add(pedestal);
+      // Bolted floor pedestal
+      const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, 0.22, 32), darkMetal);
+      basePlate.position.y = 0.11;
+      scene.add(basePlate);
 
-      // J1 Base Turret
+      const boltRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.03, 12, 36), chromeMat);
+      boltRing.rotation.x = Math.PI / 2;
+      boltRing.position.y = 0.22;
+      scene.add(boltRing);
+
+      // J1: Rotating Base Turret
       const j1Pivot = new THREE.Group();
-      j1Pivot.position.y = 0.35;
+      j1Pivot.position.y = 0.22;
       scene.add(j1Pivot);
 
-      const turret = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 0.55, 20), oliveMat);
-      turret.position.y = 0.275;
-      j1Pivot.add(turret);
+      const turretLower = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.76, 0.42, 32), olivePaint);
+      turretLower.position.y = 0.21;
+      j1Pivot.add(turretLower);
 
-      // J2 Shoulder / Boom
+      const turretCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 32), redAccent);
+      turretCollar.position.y = 0.44;
+      j1Pivot.add(turretCollar);
+
+      const shoulderBase = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.38, 0.56), darkMetal);
+      shoulderBase.position.set(0, 0.64, 0);
+      j1Pivot.add(shoulderBase);
+
+      // J2: Shoulder Pitch Pivot
       const j2Pivot = new THREE.Group();
-      j2Pivot.position.set(0, 0.55, 0);
+      j2Pivot.position.set(0, 0.72, 0);
       j1Pivot.add(j2Pivot);
 
-      const boom = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.65, 0.34), darkMat);
-      boom.position.y = 0.825;
-      j2Pivot.add(boom);
+      const j2Drum = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.72, 28), darkMetal);
+      j2Drum.rotation.x = Math.PI / 2;
+      j2Pivot.add(j2Drum);
 
-      // J3 Elbow / Forearm
+      const j2Cap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.76, 24), redAccent);
+      j2Cap.rotation.x = Math.PI / 2;
+      j2Pivot.add(j2Cap);
+
+      const upperArm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.55, 0.32), olivePaint);
+      upperArm.position.y = 0.78;
+      j2Pivot.add(upperArm);
+
+      const upperStrut = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.35, 0.36), darkMetal);
+      upperStrut.position.set(0, 0.78, 0);
+      j2Pivot.add(upperStrut);
+
+      // J3: Elbow Pitch Pivot
       const j3Pivot = new THREE.Group();
-      j3Pivot.position.set(0, 1.65, 0);
+      j3Pivot.position.set(0, 1.56, 0);
       j2Pivot.add(j3Pivot);
 
-      const forearm = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.25, 0.26), oliveMat);
-      forearm.position.y = 0.625;
+      const j3Drum = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.54, 24), darkMetal);
+      j3Drum.rotation.x = Math.PI / 2;
+      j3Pivot.add(j3Drum);
+
+      const j3Cap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.58, 24), redAccent);
+      j3Cap.rotation.x = Math.PI / 2;
+      j3Pivot.add(j3Cap);
+
+      const counterMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.42, 20), darkMetal);
+      counterMotor.rotation.z = Math.PI / 2;
+      counterMotor.position.set(-0.28, 0, 0);
+      j3Pivot.add(counterMotor);
+
+      const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.19, 1.25, 20), olivePaint);
+      forearm.position.y = 0.62;
       j3Pivot.add(forearm);
 
-      // End Effector / Gripper
-      const toolPivot = new THREE.Group();
-      toolPivot.position.set(0, 1.25, 0);
-      j3Pivot.add(toolPivot);
+      const forearmBand = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.12, 20), chromeMat);
+      forearmBand.position.y = 1.05;
+      j3Pivot.add(forearmBand);
 
-      const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.26, 16), redMat);
-      wrist.position.y = 0.13;
-      toolPivot.add(wrist);
+      // J4/J5: Self-Leveling Wrist & Parallel Gripper
+      const wristPivot = new THREE.Group();
+      wristPivot.position.set(0, 1.26, 0);
+      j3Pivot.add(wristPivot);
 
-      const jawL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.36, 0.12), redMat);
-      jawL.position.set(-0.14, 0.38, 0);
-      const jawR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.36, 0.12), redMat);
-      jawR.position.set(0.14, 0.38, 0);
-      toolPivot.add(jawL, jawR);
+      const wristJoint = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.26, 20), darkMetal);
+      wristJoint.rotation.x = Math.PI / 2;
+      wristPivot.add(wristJoint);
+
+      const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.13, 0.14, 20), redAccent);
+      flange.position.y = 0.14;
+      wristPivot.add(flange);
+
+      const gripperBody = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.18), darkMetal);
+      gripperBody.position.y = 0.27;
+      wristPivot.add(gripperBody);
+
+      const jawL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.11), chromeMat);
+      jawL.position.set(-0.13, 0.48, 0);
+      const jawR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.11), chromeMat);
+      jawR.position.set(0.13, 0.48, 0);
+      wristPivot.add(jawL, jawR);
 
       let autoDemo = false;
-      let demoPhase = 0;
+      let demoTime = 0;
+      let lastTime = performance.now();
 
       if (demoBtn) {
         demoBtn.addEventListener('click', () => {
           autoDemo = !autoDemo;
           demoBtn.textContent = autoDemo ? 'Stop Auto-Jog' : 'Auto-Jog Demo';
-          if (statusEl) statusEl.textContent = autoDemo ? 'Auto-jogging joints' : 'Scroll-scrubbed mode active';
+          if (statusEl) {
+            statusEl.textContent = autoDemo ? 'Auto-jogging joints smoothly' : 'Scroll-scrubbed mode active';
+          }
         });
       }
 
-      const applyPose = (progress) => {
-        const wave = Math.sin(progress * Math.PI * 2);
-        const j1Deg = wave * 42;
-        const j2Deg = 28 + Math.sin(progress * Math.PI * 2 - 0.8) * 26;
-        const j3Deg = -64 + Math.cos(progress * Math.PI * 2) * 32;
-        const jawGap = 0.11 + Math.max(0, Math.sin(progress * Math.PI * 4)) * 0.09;
+      const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+      const applyPose = (p) => {
+        const s = Math.sin(p * Math.PI * 2);
+        const c = Math.cos(p * Math.PI * 2);
+
+        const j1Deg = s * 38;
+        const j2Deg = 18 + (easeInOutSine(0.5 + 0.5 * Math.sin(p * Math.PI * 2 - 0.6)) - 0.5) * 44;
+        const j3Deg = -72 + c * 34;
+        const wristDeg = -(j2Deg + j3Deg) * 0.65;
+        const jawGap = 0.085 + (0.5 + 0.5 * Math.sin(p * Math.PI * 4)) * 0.075;
 
         j1Pivot.rotation.y = THREE.MathUtils.degToRad(j1Deg);
         j2Pivot.rotation.z = THREE.MathUtils.degToRad(j2Deg);
         j3Pivot.rotation.z = THREE.MathUtils.degToRad(j3Deg);
+        wristPivot.rotation.z = THREE.MathUtils.degToRad(wristDeg);
         jawL.position.x = -jawGap;
         jawR.position.x = jawGap;
 
         if (j1El) j1El.textContent = `${j1Deg >= 0 ? '+' : ''}${j1Deg.toFixed(1)}°`;
-        if (j2El) j2El.textContent = `${j3Deg >= 0 ? '+' : ''}${j3Deg.toFixed(1)}°`;
-        if (strokeEl) strokeEl.textContent = `${Math.round(progress * 100)}%`;
+        if (j2El) j2El.textContent = `${j2Deg >= 0 ? '+' : ''}${j2Deg.toFixed(1)}°`;
+        if (strokeEl) strokeEl.textContent = `${Math.round(p * 100)}%`;
       };
 
       const getScrollProgress = () => {
@@ -396,17 +462,26 @@
         renderer.setSize(w, h);
       });
 
-      const tick = () => {
+      const tick = (now) => {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
         if (autoDemo && !reduced) {
-          demoPhase = (demoPhase + 0.004) % 1;
-          targetP = demoPhase;
+          demoTime += dt * 0.14;
+          targetP = demoTime - Math.floor(demoTime);
         }
-        currentP += (targetP - currentP) * (reduced ? 1 : 0.12);
+
+        const alpha = reduced ? 1 : 1 - Math.exp(-dt * 8);
+        let diff = targetP - currentP;
+        if (diff > 0.5) diff -= 1;
+        if (diff < -0.5) diff += 1;
+        currentP = (currentP + diff * alpha + 1) % 1;
+
         applyPose(currentP);
         renderer.render(scene, camera);
         requestAnimationFrame(tick);
       };
-      tick();
+      requestAnimationFrame(tick);
     }
 
     if (!reduced) {
