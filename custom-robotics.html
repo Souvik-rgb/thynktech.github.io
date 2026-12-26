@@ -8,6 +8,7 @@
   <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
   <link rel="icon" href="/logo.png" type="image/png" />
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <style>
     :root {
       --bg-black: #0b0d0c;
@@ -59,8 +60,16 @@
       perspective: 900px;
     }
 
+    model-viewer.robot-3d-viewer {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      background: radial-gradient(circle at 50% 35%, rgba(163, 177, 91, 0.14), rgba(11, 13, 12, 0.96) 72%);
+      --poster-color: transparent;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .tilt-wrap, .card-3d, #realRobotStage {
+      .tilt-wrap, .card-3d {
         transform: none !important;
         transition: none !important;
       }
@@ -97,10 +106,10 @@
 
     <section aria-labelledby="jog-heading" class="jog-stage p-6 sm:p-8 rounded-2xl grid md:grid-cols-2 gap-6 items-center">
       <div class="space-y-3">
-        <p class="text-xs uppercase tracking-widest text-red-400 font-semibold">Scroll-Driven Hardware Stage</p>
+        <p class="text-xs uppercase tracking-widest text-red-400 font-semibold">Scroll-Scrubbed 3D Hardware</p>
         <h2 id="jog-heading" class="text-2xl font-bold text-white">Real Robot Motion Preview</h2>
         <p class="text-sm text-gray-300">
-          Scroll to drive depth zoom, pan, and telemetry readouts over real robotic hardware. Add your own photo at <code>/images/robot-arm.jpg</code> when ready.
+          Scroll to scrub the 3D robot orbit and framing while live telemetry tracks simulated J1/J2 motion. Upload your arm model to <code>/models/robot-arm.glb</code>.
         </p>
         <div class="grid grid-cols-3 gap-2 text-center pt-1">
           <div class="p-2.5 rounded-lg bg-black/70 border border-olive">
@@ -116,18 +125,25 @@
             <p id="strokeReadout" class="text-sm font-bold text-red-400">0%</p>
           </div>
         </div>
+        <p id="modelStatus" class="text-xs text-gray-400">
+          Drag to inspect manually · Scroll to scrub orbit
+        </p>
       </div>
 
       <div class="relative overflow-hidden rounded-xl border border-olive bg-black aspect-video">
-        <img
-          id="realRobotStage"
-          src="/images/robot-arm.jpg"
-          data-fallback="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTlWpRU29T05EHpUwzxPqPLmUr17WXF3txaCN66TsKvVjTJyrbFQ6KfT3DST2uM98ansZ8R8A2n46U_vfA"
-          alt="Industrial 6-axis robotic arm in automation cell"
-          class="w-full h-full object-cover transition-transform duration-100 ease-linear will-change-transform"
-          style="transform: scale(1.04) translate3d(0px, 0px, 0);"
-        />
-        <div class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(11,13,12,0.12) 0%, rgba(11,13,12,0.65) 100%);"></div>
+        <model-viewer
+          id="robotViewer"
+          class="robot-3d-viewer"
+          src="/models/robot-arm.glb"
+          alt="3D industrial robotic arm model"
+          camera-controls
+          disable-zoom
+          interaction-prompt="none"
+          shadow-intensity="1"
+          exposure="1.05"
+          camera-orbit="-45deg 76deg 112%"
+          field-of-view="32deg"
+        ></model-viewer>
       </div>
     </section>
 
@@ -255,32 +271,56 @@
   <script>
     (() => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const stage = document.getElementById('realRobotStage');
+      const viewer = document.getElementById('robotViewer');
+      const statusEl = document.getElementById('modelStatus');
       const j1El = document.getElementById('j1Readout');
       const j2El = document.getElementById('j2Readout');
       const strokeEl = document.getElementById('strokeReadout');
 
-      if (stage && stage.dataset.fallback) {
-        stage.addEventListener('error', () => {
-          if (stage.src !== stage.dataset.fallback) {
-            stage.src = stage.dataset.fallback;
-          }
-        }, { once: true });
+      if (viewer && statusEl) {
+        viewer.addEventListener('error', () => {
+          statusEl.textContent = 'Add /models/robot-arm.glb to your repo to display the 3D arm.';
+          statusEl.className = 'text-xs text-red-400';
+        });
+        viewer.addEventListener('load', () => {
+          statusEl.textContent = '3D model loaded · Drag to inspect or scroll to scrub.';
+          statusEl.className = 'text-xs text-olive-light';
+        });
       }
 
-      if (!reduced && stage) {
+      if (!reduced && viewer) {
         let ticking = false;
-        const updateStage = () => {
+        let userInteracting = false;
+        let interactTimer = null;
+
+        viewer.addEventListener('camera-change', (e) => {
+          if (e.detail && e.detail.source === 'user-interaction') {
+            userInteracting = true;
+            window.clearTimeout(interactTimer);
+            interactTimer = window.setTimeout(() => {
+              userInteracting = false;
+            }, 900);
+          }
+        });
+
+        const updateOrbit = () => {
           const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
           const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
           const wave = Math.sin(p * Math.PI * 2);
           const j1 = wave * 26;
           const j2 = Math.cos(p * Math.PI * 2) * -32;
-          const scale = 1.04 + Math.abs(wave) * 0.12;
-          const tx = wave * -14;
-          const ty = (p - 0.5) * -18;
 
-          stage.style.transform = `scale(${scale.toFixed(3)}) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+          if (!userInteracting) {
+            const azimuth = (-45 + p * 130).toFixed(1);
+            const elevation = (76 - Math.abs(wave) * 22).toFixed(1);
+            const radius = (112 - Math.abs(wave) * 14).toFixed(0);
+            viewer.cameraOrbit = `${azimuth}deg ${elevation}deg ${radius}%`;
+          }
+
+          if (viewer.duration && Number.isFinite(viewer.duration)) {
+            viewer.currentTime = p * viewer.duration;
+          }
+
           if (j1El) j1El.textContent = `${j1 >= 0 ? '+' : ''}${j1.toFixed(1)}°`;
           if (j2El) j2El.textContent = `${j2 >= 0 ? '+' : ''}${j2.toFixed(1)}°`;
           if (strokeEl) strokeEl.textContent = `${Math.round(p * 100)}%`;
@@ -290,10 +330,10 @@
         window.addEventListener('scroll', () => {
           if (!ticking) {
             ticking = true;
-            window.requestAnimationFrame(updateStage);
+            window.requestAnimationFrame(updateOrbit);
           }
         }, { passive: true });
-        updateStage();
+        updateOrbit();
       }
 
       if (!reduced) {
