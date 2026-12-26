@@ -4,51 +4,345 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Robotics &amp; Cells – ThynkTech Automation</title>
+  <meta name="description" content="Custom robotic cells, pick-and-place indexing, automated test fixtures, and CAD-backed prototypes by ThynkTech Automation Solutions." />
   <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
   <link rel="icon" href="/logo.png" type="image/png" />
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/theme.css" />
+  <style>
+    :root {
+      --bg-black: #0b0d0c;
+      --surface-dark: #141816;
+      --olive: #4b5320;
+      --olive-light: #a3b15b;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #dc2626;
+    }
+    body {
+      background-color: var(--bg-black);
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    .border-olive { border-color: var(--olive); }
+    .text-olive-light { color: var(--olive-light); }
+
+    .hero-3d-grid {
+      background-color: #0b0d0c;
+      background-image:
+        linear-gradient(135deg, rgba(11,13,12,0.94) 0%, rgba(36,41,20,0.82) 55%, rgba(59,13,13,0.88) 100%),
+        linear-gradient(to right, rgba(107,116,54,0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(185,28,28,0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .btn-3d-red {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      box-shadow: 0 4px 0 #450a0a, 0 10px 20px rgba(185, 28, 28, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-3d-red:hover { transform: translateY(-2px); }
+    .btn-3d-red:active { transform: translateY(3px); box-shadow: 0 1px 0 #450a0a; }
+
+    .tilt-wrap { perspective: 900px; }
+    .card-3d {
+      background: linear-gradient(160deg, #1a201d 0%, #101311 100%);
+      border: 1px solid rgba(107, 116, 54, 0.72);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .card-3d:hover { border-color: #dc2626; }
+    .depth-layer { transform: translateZ(16px); }
+
+    /* Scroll-Driven Robot Jog Rig */
+    .jog-stage {
+      background: linear-gradient(155deg, #141816 0%, #0b0d0c 70%, #241111 100%);
+      border: 1px solid rgba(107, 116, 54, 0.75);
+      perspective: 900px;
+    }
+    .robot-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      overflow: visible;
+    }
+    .jog-pivot-base {
+      transform-box: fill-box;
+      transform-origin: 120px 168px;
+      transform: rotate(var(--j1, 0deg));
+      transition: transform 0.09s linear;
+    }
+    .jog-pivot-elbow {
+      transform-box: fill-box;
+      transform-origin: 120px 104px;
+      transform: rotate(var(--j2, 0deg));
+      transition: transform 0.09s linear;
+    }
+    .jog-tool {
+      transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+      transition: transform 0.09s linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-wrap, .card-3d, .jog-pivot-base, .jog-pivot-elbow, .jog-tool {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-<body class="font-sans antialiased">
+<body class="font-sans antialiased min-h-screen flex flex-col">
   <header class="bg-black border-b border-olive sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
       <a href="/index.html" class="flex items-center space-x-3">
         <img src="/logo.png" alt="ThynkTech Logo" class="h-9 w-auto rounded" />
         <span class="font-bold text-white">ThynkTech <span class="text-olive-light">Automation</span></span>
       </a>
-      <a href="/index.html#contact" class="bg-crimson text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
+      <div class="flex items-center gap-4">
+        <a href="/index.html#services" class="text-sm text-gray-300 hover:text-white transition hidden sm:inline">All Services</a>
+        <a href="/index.html#contact" class="btn-3d-red text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 py-14 space-y-10">
-    <section class="p-8 rounded-2xl border border-olive" style="background: linear-gradient(135deg, #0b0d0c 0%, #242914 60%, #3b0d0d 100%);">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-12 space-y-12">
+    <section class="hero-3d-grid p-8 sm:p-10 rounded-2xl border border-olive">
       <p class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">Service · Motion &amp; Test Cells</p>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Custom Robotics &amp; Cells</h1>
-      <p class="text-gray-200 max-w-2xl">Application-specific motion, inspection, and prototype automation engineered for maintainability.</p>
+      <p class="text-gray-200 max-w-2xl mb-6">
+        Application-specific motion, inspection, and prototype automation engineered for maintainability.
+      </p>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-full bg-black/70 border border-olive text-olive-light">Pick &amp; Place</span>
+        <span class="px-3 py-1.5 rounded-full bg-black/70 border border-olive text-white">Test Fixtures</span>
+        <span class="px-3 py-1.5 rounded-full bg-black/70 border border-red-700 text-red-300">CAD &amp; Bench Proof</span>
+      </div>
+    </section>
+
+    <!-- Scroll-Jogging Robot Telemetry Strip -->
+    <section aria-labelledby="jog-heading" class="jog-stage p-6 sm:p-8 rounded-2xl grid md:grid-cols-2 gap-6 items-center">
+      <div class="space-y-3">
+        <p class="text-xs uppercase tracking-widest text-red-400 font-semibold">Scroll-Jogged Kinematics</p>
+        <h2 id="jog-heading" class="text-2xl font-bold text-white">Axis Jogging Preview</h2>
+        <p class="text-sm text-gray-300">
+          Scroll up or down to jog the articulated arm joints (J1/J2) and linear gantry carriage across a simulated pick-and-verify stroke.
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+          <div class="p-2.5 rounded-lg bg-black/70 border border-olive">
+            <p class="text-[11px] text-gray-400 uppercase">J1 Base</p>
+            <p id="j1Readout" class="text-sm font-bold text-olive-light">0.0°</p>
+          </div>
+          <div class="p-2.5 rounded-lg bg-black/70 border border-olive">
+            <p class="text-[11px] text-gray-400 uppercase">J2 Elbow</p>
+            <p id="j2Readout" class="text-sm font-bold text-white">0.0°</p>
+          </div>
+          <div class="p-2.5 rounded-lg bg-black/70 border border-red-700">
+            <p class="text-[11px] text-gray-400 uppercase">Stroke</p>
+            <p id="strokeReadout" class="text-sm font-bold text-red-400">0%</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <svg id="jogRobot" viewBox="0 0 340 210" class="robot-svg" style="--j1:0deg; --j2:0deg; --tx:0px; --ty:0px;" role="img" aria-label="Scroll-jogged robotic arm and gantry preview">
+          <!-- Base Pedestal -->
+          <rect x="82" y="176" width="76" height="18" rx="4" fill="#141816" stroke="#a3b15b" stroke-width="2" />
+          <line x1="20" y1="194" x2="320" y2="194" stroke="#4b5320" stroke-width="2" stroke-dasharray="6 4" />
+          <!-- J1 Link -->
+          <g class="jog-pivot-base">
+            <rect x="111" y="104" width="18" height="68" rx="5" fill="#4b5320" stroke="#a3b15b" stroke-width="1.5" />
+            <!-- J2 Forearm + End Effector -->
+            <g class="jog-pivot-elbow">
+              <rect x="113" y="46" width="14" height="62" rx="4" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.2" />
+              <g class="jog-tool">
+                <rect x="104" y="32" width="32" height="14" rx="3" fill="#141816" stroke="#dc2626" stroke-width="1.5" />
+                <line x1="110" y1="46" x2="106" y2="62" stroke="#e5e7eb" stroke-width="2.5" />
+                <line x1="130" y1="46" x2="134" y2="62" stroke="#e5e7eb" stroke-width="2.5" />
+              </g>
+              <circle cx="120" cy="104" r="8" fill="#0b0d0c" stroke="#dc2626" stroke-width="2" />
+            </g>
+            <circle cx="120" cy="168" r="10" fill="#0b0d0c" stroke="#a3b15b" stroke-width="2.5" />
+          </g>
+          <!-- Target Station Markers -->
+          <rect x="228" y="156" width="64" height="30" rx="4" fill="#141816" stroke="#4b5320" stroke-width="1.5" />
+          <text x="260" y="175" fill="#a3b15b" font-size="10" font-family="sans-serif" text-anchor="middle">DUT / CELL</text>
+        </svg>
+      </div>
     </section>
 
     <section class="grid md:grid-cols-3 gap-6">
-      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
-        <h2 class="font-bold text-white mb-2">Pick, Place &amp; Indexing</h2>
-        <p class="text-sm text-gray-300">Actuators, servos, and end-effectors matched to payload and repeatability specs.</p>
+      <div class="tilt-wrap">
+        <div class="card-3d p-6 rounded-xl h-full">
+          <div class="depth-layer">
+            <p class="text-xs font-bold uppercase text-red-400 mb-1">01 · Kinematics</p>
+            <h2 class="font-bold text-white text-lg mb-2">Pick, Place &amp; Indexing</h2>
+            <p class="text-sm text-gray-300">Actuators, servos, and end-effectors matched to payload and repeatability specs.</p>
+          </div>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
-        <h2 class="font-bold text-white mb-2">Automated Test Fixtures</h2>
-        <p class="text-sm text-gray-300">Repeatable pass/fail benches for assemblies, sensors, and sub-components.</p>
+
+      <div class="tilt-wrap">
+        <div class="card-3d p-6 rounded-xl h-full">
+          <div class="depth-layer">
+            <p class="text-xs font-bold uppercase text-olive-light mb-1">02 · Validation</p>
+            <h2 class="font-bold text-white text-lg mb-2">Automated Test Fixtures</h2>
+            <p class="text-sm text-gray-300">Repeatable pass/fail benches for assemblies, sensors, and sub-components.</p>
+          </div>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
-        <h2 class="font-bold text-white mb-2">Digital Twin &amp; Prototypes</h2>
-        <p class="text-sm text-gray-300">CAD-backed validation and benchtop proof-of-concepts before full capex.</p>
+
+      <div class="tilt-wrap">
+        <div class="card-3d p-6 rounded-xl h-full">
+          <div class="depth-layer">
+            <p class="text-xs font-bold uppercase text-red-400 mb-1">03 · Prototyping</p>
+            <h2 class="font-bold text-white text-lg mb-2">Digital Twin &amp; Prototypes</h2>
+            <p class="text-sm text-gray-300">CAD-backed validation and benchtop proof-of-concepts before full capex.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="p-6 rounded-xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: #241212;">
-      <div>
-        <h2 class="text-lg font-bold text-red-400">Have a custom fixture or cell spec?</h2>
-        <p class="text-sm text-gray-200">Send drawings or cycle requirements for a technical review.</p>
+    <section aria-labelledby="proof-heading" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-olive-light font-semibold">Proof of Work</p>
+          <h2 id="proof-heading" class="text-2xl font-bold text-white">Cell &amp; Fixture Evidence</h2>
+        </div>
+        <p class="text-xs text-gray-400">Representative motion &amp; test scopes (client names anonymized under NDA)</p>
       </div>
-      <a href="/index.html#contact" class="bg-crimson text-white font-semibold px-5 py-2.5 rounded-lg text-center">Start Scope</a>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-white">Reach Check</p>
+          <p class="text-xs text-gray-400">Collision &amp; envelope CAD</p>
+        </div>
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-olive-light">Cycle Logs</p>
+          <p class="text-xs text-gray-400">Dwell &amp; settle timing</p>
+        </div>
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-red-400">Pass / Fail</p>
+          <p class="text-xs text-gray-400">Repeatable test reports</p>
+        </div>
+        <div class="p-4 rounded-xl border border-olive bg-black/70">
+          <p class="text-lg font-extrabold text-white">Spares BOM</p>
+          <p class="text-xs text-gray-400">Bearing, seal &amp; cable map</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="tilt-wrap">
+          <div class="card-3d p-6 rounded-xl h-full flex flex-col justify-between">
+            <div class="depth-layer space-y-2">
+              <p class="text-xs font-bold uppercase text-red-400">Case 01 · Sub-Assembly</p>
+              <h3 class="font-bold text-white text-lg">Servo Indexing Cell</h3>
+              <p class="text-sm text-gray-300">Positioned components into nest fixtures with torque/stroke verification and home-sensor checks.</p>
+            </div>
+            <p class="text-xs text-olive-light mt-4 pt-3 border-t border-olive/40">Deliverable: Motion profile, homing log</p>
+          </div>
+        </article>
+
+        <article class="tilt-wrap">
+          <div class="card-3d p-6 rounded-xl h-full flex flex-col justify-between">
+            <div class="depth-layer space-y-2">
+              <p class="text-xs font-bold uppercase text-olive-light">Case 02 · Quality Bench</p>
+              <h3 class="font-bold text-white text-lg">End-of-Line Test Rig</h3>
+              <p class="text-sm text-gray-300">Automated continuity, pressure, or sensor-response bench with interlocks preventing unverified starts.</p>
+            </div>
+            <p class="text-xs text-olive-light mt-4 pt-3 border-t border-olive/40">Deliverable: Test sequence, calibration sheet</p>
+          </div>
+        </article>
+
+        <article class="tilt-wrap">
+          <div class="card-3d p-6 rounded-xl h-full flex flex-col justify-between">
+            <div class="depth-layer space-y-2">
+              <p class="text-xs font-bold uppercase text-red-400">Case 03 · Pre-Capex Proof</p>
+              <h3 class="font-bold text-white text-lg">Benchtop Gripper Prototype</h3>
+              <p class="text-sm text-gray-300">Validated jaw clearance and payload grip on a compact test frame before committing to full cell tooling.</p>
+            </div>
+            <p class="text-xs text-olive-light mt-4 pt-3 border-t border-olive/40">Deliverable: CAD notes, BOM estimate</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="p-6 sm:p-8 rounded-2xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-5" style="background: linear-gradient(135deg, #2b1111 0%, #140b0b 100%);">
+      <div>
+        <h2 class="text-xl font-bold text-red-400 mb-1">Have a custom fixture or cell spec?</h2>
+        <p class="text-sm text-gray-200">
+          Send drawings or cycle requirements · Call <a href="tel:+918167311829" class="underline hover:text-white">+91 8167311829</a> or email
+          <a href="mailto:thynktech.automation.solutions@gmail.com" class="text-olive-light underline hover:text-white">thynktech.automation.solutions@gmail.com</a>
+        </p>
+      </div>
+      <a href="/index.html#contact" class="btn-3d-red text-white font-semibold px-6 py-3 rounded-lg text-center whitespace-nowrap">
+        Start Scope
+      </a>
     </section>
   </main>
+
+  <footer class="bg-black border-t border-olive text-gray-400 py-6 px-4 text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 ThynkTech Automation Solutions.</p>
+      <div class="flex items-center space-x-5">
+        <a href="/index.html" class="hover:text-white">Home</a>
+        <a href="/industrial-automation.html" class="hover:text-white">Industrial</a>
+        <a href="/iot-monitoring.html" class="hover:text-white">IoT &amp; SCADA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const robot = document.getElementById('jogRobot');
+      const j1El = document.getElementById('j1Readout');
+      const j2El = document.getElementById('j2Readout');
+      const strokeEl = document.getElementById('strokeReadout');
+
+      if (!reduced && robot) {
+        let ticking = false;
+        const updateJog = () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          const wave = Math.sin(p * Math.PI * 2);
+          const j1 = wave * 26;
+          const j2 = Math.cos(p * Math.PI * 2) * -32;
+          const tx = wave * 12;
+          const ty = Math.abs(wave) * -6;
+
+          robot.style.setProperty('--j1', `${j1.toFixed(1)}deg`);
+          robot.style.setProperty('--j2', `${j2.toFixed(1)}deg`);
+          robot.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+          robot.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+
+          if (j1El) j1El.textContent = `${j1 >= 0 ? '+' : ''}${j1.toFixed(1)}°`;
+          if (j2El) j2El.textContent = `${j2 >= 0 ? '+' : ''}${j2.toFixed(1)}°`;
+          if (strokeEl) strokeEl.textContent = `${Math.round(p * 100)}%`;
+          ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateJog);
+          }
+        }, { passive: true });
+        updateJog();
+      }
+
+      if (!reduced) {
+        document.querySelectorAll('.tilt-wrap').forEach((wrap) => {
+          const card = wrap.querySelector('.card-3d');
+          if (!card) return;
+          wrap.addEventListener('mousemove', (e) => {
+            const r = wrap.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+          });
+          wrap.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
