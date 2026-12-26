@@ -1,171 +1,54 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Industrial Automation | Thynk Tech</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-color: #f9f9f9;
-      --text-color: #333;
-      --header-bg: #001f3f;
-      --header-text: white;
-      --card-bg: white;
-      --button-bg: #001f3f;
-      --button-hover: #003366;
-    }
-    [data-theme="dark"] {
-      --bg-color: #111;
-      --text-color: #eee;
-      --header-bg: #000;
-      --header-text: #fff;
-      --card-bg: #1c1c1c;
-      --button-bg: #444;
-      --button-hover: #666;
-    }
-    body {
-      font-family: 'Outfit', sans-serif;
-      margin: 0;
-      padding: 0;
-      background: var(--bg-color);
-      color: var(--text-color);
-    }
-    header, footer {
-      background: var(--header-bg);
-      color: var(--header-text);
-      padding: 1rem;
-      text-align: center;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .branding {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo {
-      max-width: 50px;
-    }
-    .brand-name {
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-    a {
-      color: var(--header-text);
-      text-decoration: none;
-      margin-left: auto;
-    }
-    a:hover {
-      color: #ffdc00;
-    }
-    .theme-toggle {
-      margin-left: 1rem;
-      background: none;
-      border: 1px solid var(--header-text);
-      color: var(--header-text);
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    section {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    h2, h3 {
-      color: var(--text-color);
-    }
-    .carousel {
-      overflow-x: auto;
-      display: flex;
-      gap: 10px;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 1rem;
-    }
-    .carousel img {
-      width:  200px;
-      height: auto;
-      border-radius: 10px;
-      flex-shrink: 0;
-      scroll-snap-align: start;
-    }
-  </style>
+  <title>PLC, HMI &amp; Control Panels – ThynkTech Automation</title>
+  <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
 </head>
-<body>
-  <header>
-    <div class="branding">
-      <img src="logo.png" alt="Thynk Tech Logo" class="logo">
-      <div class="brand-name">Thynk Tech Automation</div>
+<body class="font-sans antialiased">
+  <header class="bg-black border-b border-olive sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/index.html" class="flex items-center space-x-3">
+        <img src="/logo.png" alt="ThynkTech Logo" class="h-9 w-auto rounded" />
+        <span class="font-bold text-white">ThynkTech <span class="text-olive-light">Automation</span></span>
+      </a>
+      <a href="/index.html#contact" class="bg-crimson text-white text-sm font-semibold px-4 py-2 rounded-lg">Request Quote</a>
     </div>
-    <a href="index.html">Back to Home</a>
-    <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
-  </header>  <section>
-    <h2>Industrial Automation Solutions</h2>
-    <p>We design and deliver industrial automation systems tailored to enhance productivity, accuracy, and control. From sensor networks to programmable logic controllers, we cover every aspect of smart manufacturing.</p>
-  </section> 
-  <section>
-    <h3>PLC-Based Control Panels</h3>
-    <p>Reliable programmable control systems for precision operations in factories, assembly lines, and more.It is cost effective than plc. </p>
-    <div class="carousel">
-      <img src="images/plc1.jpg" alt="PLC Image 1">
-      <img src="images/plc2.jpg" alt="PLC Image 2">
-      <img src="images/plc3.jpg" alt="PLC Image 3">
-      <img src="images/plc4.jpg" alt="PLC Image 4">
-    </div>
-    <h3>Arduino-Based Control Panels</h3>
-    <p>Reliable programmable control systems for precision operations in factories, assembly lines, and more.It's also cost-effective with extra features.</p>
-    <div class="carousel">
-      <img src="images/Arduino1.jpg" alt="Arduino Image 1">
-      <img src="images/Arduino2.jpg" alt="Arduino Image 2">
-      <img src="images/Arduino3.jpg" alt="Arduino Image 3">
-      <img src="images/Arduino4.jpg" alt="Arduino Image 4">
-    </div>
-    <h3>Esp32-Based Control Panels</h3>
-    <p>Reliable programmable control systems with including wifi & Bluetooth for precision operations in factories, assembly lines, and more.</p>
-    <div class="carousel">
-      <img src="images/esp321.jpg" alt="Esp32 Image 1">
-      <img src="images/esp322.jpg" alt="Esp32 Image 2">
-      <img src="images/esp323.jpg" alt="Esp32 Image 3">
-      <img src="images/esp324.jpg" alt="Esp32 Image 4">
-    </div>
-    <h3>SCADA and Monitoring Systems</h3>
-<p>Remotely monitor and control your plant with intuitive SCADA dashboards and real-time data tracking.</p>
-<div class="carousel">
-  <img src="images/scada1.jpg" alt="SCADA Image 1">
-  <img src="images/scada2.jpg" alt="SCADA Image 2">
-  <img src="images/scada3.jpg" alt="SCADA Image 3">
-</div>
+  </header>
 
-<h3>Industrial Robots</h3>
-<p>Deploy pick-and-place robots, arms, and mobile bots for repetitive or precision industrial tasks.</p>
-<div class="carousel">
-  <img src="images/robot1.jpg" alt="Robot Image 1">
-  <img src="images/robot2.jpg" alt="Robot Image 2">
-  <img src="images/robot3.jpg" alt="Robot Image 3">
-</div>
+  <main class="max-w-5xl mx-auto px-4 py-14 space-y-10">
+    <section class="p-8 rounded-2xl border border-olive" style="background: linear-gradient(135deg, #0b0d0c 0%, #242914 60%, #3b0d0d 100%);">
+      <p class="text-xs uppercase tracking-widest text-red-400 font-semibold mb-2">Service · Controls &amp; Retrofits</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">PLC, HMI &amp; Control Panels</h1>
+      <p class="text-gray-200 max-w-2xl">Logic programming, commissioning, operator interfaces, and legacy panel replacements built to cut unplanned downtime.</p>
+    </section>
 
-  </section>  <footer>
-    <p>&copy; 2025 Thynk Tech Automation. All rights reserved.</p>
-  </footer>  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const savedTheme = localStorage.getItem("theme");
-      if (savedTheme) {
-        document.documentElement.setAttribute("data-theme", savedTheme);
-      }
-    });
-    function toggleTheme() {
-      const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
-      const newTheme = current === 'light' ? 'dark' : 'light';
-      html.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-    }
-  </script></body>
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">PLC &amp; Logic Upgrades</h2>
+        <p class="text-sm text-gray-300">Clean ladder/structured text routines, fault diagnostics, and safe interlocks.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">HMI &amp; Operator Screens</h2>
+        <p class="text-sm text-gray-300">Alarm histories, recipe control, and shift-ready diagnostics for floor teams.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-olive" style="background-color: #141816;">
+        <h2 class="font-bold text-white mb-2">Panel Fabrication</h2>
+        <p class="text-sm text-gray-300">Labeled wiring, VFD/starter integration, thermal checks, and FAT/SAT handover.</p>
+      </div>
+    </section>
+
+    <section class="p-6 rounded-xl border border-red-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: #241212;">
+      <div>
+        <h2 class="text-lg font-bold text-red-400">Need a panel retrofit or ROI quote?</h2>
+        <p class="text-sm text-gray-200">Call +91 8167311829 or email thynktech.automation.solutions@gmail.com</p>
+      </div>
+      <a href="/index.html#contact" class="bg-crimson text-white font-semibold px-5 py-2.5 rounded-lg text-center">Scope Upgrade</a>
+    </section>
+  </main>
+</body>
 </html>
