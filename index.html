@@ -3,157 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thynk Tech – Imagine. Automate. Elevate.</title>
-  <link rel="icon" href="/logo.png" type="image/png" />
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
-  <style>
-    .animate-fadeIn { animation: fadeIn 1.6s ease; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  </style>
+  <title>ThynkTech Automation Solutions – Industrial Automation &amp; Control</title>
+  <meta name="description" content="Custom PLC &amp; HMI engineering, control panels, SCADA/IIoT telemetry, and factory automation by ThynkTech Automation Solutions." />
   <meta name="google-site-verification" content="s-sQB1QR5ZXbfuf_ojtn81zcefIQ-LQjXey-raII2ek" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
 </head>
-<body class="bg-gradient-to-tr from-blue-50 via-white to-indigo-50 text-gray-800 font-sans">
-
-  <!-- Decorative SVG Background -->
-  <svg class="absolute top-0 left-0 w-full h-72 pointer-events-none" aria-hidden="true">
-    <defs>
-      <linearGradient id="bg-grad" x1="0" x2="1" y1="0" y2="1">
-        <stop stop-color="#3b82f6" stop-opacity="0.15"/>
-        <stop offset="1" stop-color="#6366f1" stop-opacity="0.10"/>
-      </linearGradient>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#bg-grad)" />
-  </svg>
-
+<body class="bg-slate-50 text-gray-800 font-sans antialiased">
   <!-- Header -->
-  <header class="bg-white shadow-sm animate-fadeIn">
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center">
-        <img src="logo.png" alt="Thynk Tech Logo" class="h-10 w-auto mr-3" />
-        <span class="text-3xl font-extrabold text-indigo-700 tracking-wide">Thynk Tech</span>
-      </div>
-      <nav class="space-x-6 hidden md:block">
-        <a href="#about" class="text-gray-700 hover:text-indigo-600 transition">Our Story</a>
-        <a href="#features" class="text-gray-700 hover:text-indigo-600 transition">Why Us?</a>
-        <a href="#services" class="text-gray-700 hover:text-indigo-600 transition">Solutions</a>
-        <a href="#contact" class="text-gray-700 hover:text-indigo-600 transition">Connect</a>
+      <a href="#top" class="flex items-center space-x-3">
+        <img src="/logo.png" alt="ThynkTech Automation Solutions Logo" class="h-10 w-auto" />
+        <span class="text-xl sm:text-2xl font-bold text-indigo-800 tracking-tight">
+          ThynkTech Automation
+        </span>
+      </a>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-700">
+        <a href="#services" class="hover:text-indigo-700 transition">Services</a>
+        <a href="#process" class="hover:text-indigo-700 transition">How We Work</a>
+        <a href="#about" class="hover:text-indigo-700 transition">About</a>
+        <a href="#contact" class="hover:text-indigo-700 transition">Request Quote</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative bg-gradient-to-r from-indigo-600 to-blue-500 text-white py-32 text-center shadow-lg animate-fadeIn">
-    <div class="max-w-3xl mx-auto px-4">
-      <h1 class="text-5xl font-extrabold mb-6 drop-shadow">Imagine. Automate. <span class="text-yellow-300">Elevate.</span></h1>
-      <p class="text-xl mb-8 opacity-90">
-        Smart automation that adapts to <span class="font-semibold">your</span> world. <br>
-        Make every day effortless, beautiful, and secure.
+  <!-- Hero -->
+  <section id="top" class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-800 text-white py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="uppercase tracking-widest text-xs font-semibold text-indigo-200 mb-3">
+        B2B Industrial Automation &amp; Controls
       </p>
-      <a href="#contact" class="bg-yellow-300 text-indigo-700 font-semibold px-8 py-3 rounded-full shadow hover:bg-yellow-400 hover:text-indigo-800 transition transform hover:scale-105">
-        Start Your Journey
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-5">
+        Industrial Automation Built for Uptime
+      </h1>
+      <p class="text-lg sm:text-xl text-indigo-100 max-w-2xl mx-auto mb-8">
+        Custom PLC &amp; HMI engineering, control panels, and SCADA/IIoT integration for manufacturing plants.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#contact" class="bg-yellow-400 text-slate-900 font-semibold px-7 py-3 rounded-lg hover:bg-yellow-300 transition">
+          Request an ROI Quote
+        </a>
+        <a href="tel:+918167311829" class="border border-white/40 text-white font-semibold px-7 py-3 rounded-lg hover:bg-white/10 transition">
+          Book a Free Technical Audit
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 px-4 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl font-bold text-slate-900 mb-3">Core Engineering Capabilities</h2>
+      <p class="text-gray-600">
+        Tailored to each client’s line using PLC, HMI, panel retrofits, and practical telemetry.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <a href="/industrial-automation.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
+        <h3 class="text-lg font-bold text-indigo-800 mb-2">PLC, HMI &amp; Control Panels</h3>
+        <p class="text-sm text-gray-600">
+          Logic programming, commissioning, operator interfaces, and panel upgrades built to cut unplanned downtime.
+        </p>
       </a>
-    </div>
-    <!-- Decorative circles -->
-    <div class="absolute top-8 right-8 w-24 h-24 rounded-full bg-white opacity-10"></div>
-    <div class="absolute bottom-8 left-8 w-16 h-16 rounded-full bg-white opacity-10"></div>
-  </section>
 
-  <!-- Features Section -->
-  <section id="features" class="py-20 bg-gray-100 animate-fadeIn">
-    <div class="max-w-7xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold mb-10 text-indigo-700">Why Thynk Tech?</h2>
-      <div class="grid md:grid-cols-3 gap-8 text-left">
-        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
-          <h3 class="text-xl font-bold mb-2 text-blue-600">Intuitive Mastery</h3>
-          <p>All your smart devices, accessible at a touch. Effortless control, powerful possibilities.</p>
+      <a href="/Smart-factory-conveyor.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
+        <h3 class="text-lg font-bold text-indigo-800 mb-2">Conveyor &amp; Process Lines</h3>
+        <p class="text-sm text-gray-600">
+          Sensors, drives, and automated sequences tuned for cycle-time consistency and floor safety.
+        </p>
+      </a>
+
+      <a href="/iot-monitoring.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
+        <h3 class="text-lg font-bold text-indigo-800 mb-2">SCADA &amp; IIoT Telemetry</h3>
+        <p class="text-sm text-gray-600">
+          Real-time line visibility, alarm tracking, and energy/OEE monitoring across plant assets.
+        </p>
+      </a>
+
+      <a href="/custom-robotics.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
+        <h3 class="text-lg font-bold text-indigo-800 mb-2">Custom Robotics &amp; Cells</h3>
+        <p class="text-sm text-gray-600">
+          Application-specific motion, inspection, and prototype automation engineered for maintainability.
+        </p>
+      </a>
+
+      <a href="/home-automation.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
+        <h3 class="text-lg font-bold text-indigo-800 mb-2">Smart Facility &amp; Controls</h3>
+        <p class="text-sm text-gray-600">
+          Embedded ESP32, Python, and connected monitoring solutions for offices and light facilities.
+        </p>
+      </a>
+
+      <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-200 flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-indigo-900 mb-2">Complimentary Site Audit</h3>
+          <p class="text-sm text-indigo-800">
+            Share your BOM or bottleneck for a feasibility review and payback estimate before capex approval.
+          </p>
         </div>
-        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
-          <h3 class="text-xl font-bold mb-2 text-blue-600">Tailored for You</h3>
-          <p>Your life isn’t “one-size-fits-all”. Neither is our automation. We design around <em>you</em>.</p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow hover:shadow-xl transition">
-          <h3 class="text-xl font-bold mb-2 text-blue-600">Ironclad Security</h3>
-          <p>Data privacy and reliability, built in. Our systems grow with your needs—always secure, always yours.</p>
-        </div>
+        <a href="#contact" class="mt-4 inline-block text-sm font-semibold text-indigo-700 hover:underline">
+          Scope your upgrade →
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="py-20 bg-white animate-fadeIn">
-    <div class="max-w-5xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold mb-4 text-indigo-700">Our Story</h2>
-      <p class="text-lg text-gray-700 mb-4">
-        <video src="videos/automation-demo.mp4" autoplay controls playsinline></video>
-        Thynk Tech was born from a belief: <span class="italic"> Where Technology Adapts to You
-
-At Thynk Tech, we believe the future isn’t about forcing people to adapt to technology—it’s about creating technology that intuitively adapts to us.
-
-Born from a collective of engineers, creators, and visionaries, Thynk Tech is building the next generation of personalized automation. Whether it's a home, office, or industrial floor, we deliver intelligent systems that learn, evolve, and respond to the unique rhythms of human life.
-
-Our platform is designed to be modular, scalable, and deeply human-centric. That means:
-
-    For our customers, it's smarter living and working—without the learning curve.
-
-    For our partners, it’s an open ecosystem for collaboration and shared innovation.
-
-    For our investors, it's a high-growth opportunity in a market hungry for adaptive, AI-driven automation.
-
-We’re not just building automation. We’re reshaping the relationship between people and technology—with empathy, intelligence, and precision.</span> 
-        Our journey began with a group of creators, engineers, and dreamers building personalized automation for homes, offices, and industries.
-      </p>
-      <p class="text-lg text-gray-600">
-        "At the core of our innovation is a simple belief: technology should be open, adaptable, and built for people. We use open standards, ESP32, Python, and open-source tools to deliver cutting-edge solutions tailored to real-world needs. Whether you're a customer seeking comfort and convenience, an investor looking for sustainable innovation, or a partner building the future with us—we write every line of code with you in mind. Together, we're not just keeping up with the future—we're shaping it."
-      </p>
-    </div>
-  </section>
-
-  <!-- Services Overview -->
-  <section id="services" class="py-20 bg-gradient-to-tr from-gray-100 to-indigo-50 animate-fadeIn">
-    <div class="max-w-7xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold mb-10 text-indigo-700">What We Build</h2>
+  <!-- Process -->
+  <section id="process" class="py-16 px-4 bg-white border-y border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-slate-900 text-center mb-10">A Full-Service Delivery Model</h2>
       <div class="grid md:grid-cols-3 gap-8">
-        <a href="services/smart-home.html" class="block bg-white p-8 rounded-xl shadow hover:shadow-2xl hover:bg-blue-50 transition">
-          <h3 class="text-xl font-semibold mb-2 text-blue-600">Living, Reimagined</h3>
-          <p>Smart Home Setups that bring lighting, climate, and energy to your fingertips. Welcome to seamless comfort.</p>
-        </a>
-        <a href="services/security.html" class="block bg-white p-8 rounded-xl shadow hover:shadow-2xl hover:bg-blue-50 transition">
-          <h3 class="text-xl font-semibold mb-2 text-blue-600">Invisible Guardians</h3>
-          <p>Smart Security that never sleeps. Control doors, sensors, and cameras from anywhere, anytime.</p>
-        </a>
-        <a href="services/voice-integration.html" class="block bg-white p-8 rounded-xl shadow hover:shadow-2xl hover:bg-blue-50 transition">
-          <h3 class="text-xl font-semibold mb-2 text-blue-600">Speak & Command</h3>
-          <p>Integrate with Google Assistant, Alexa, or our custom app. Voice or tap—your world, your way.</p>
-        </a>
+        <div class="p-6 rounded-xl bg-slate-50 border border-gray-200">
+          <p class="text-xs font-bold uppercase text-indigo-700 mb-1">01 · Consult</p>
+          <h3 class="text-xl font-bold mb-2">Automation Consults</h3>
+          <p class="text-sm text-gray-600">
+            Line walk-throughs, spec review, and complimentary technical consultation focused on reliability.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-slate-50 border border-gray-200">
+          <p class="text-xs font-bold uppercase text-indigo-700 mb-1">02 · Study</p>
+          <h3 class="text-xl font-bold mb-2">Process &amp; BOM Study</h3>
+          <p class="text-sm text-gray-600">
+            Architecture, I/O mapping, safety interlocks, and clear bill-of-materials transparency.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-slate-50 border border-gray-200">
+          <p class="text-xs font-bold uppercase text-indigo-700 mb-1">03 · ROI</p>
+          <h3 class="text-xl font-bold mb-2">Quotations with ROI</h3>
+          <p class="text-sm text-gray-600">
+            Actionable proposals with payback estimates, commissioning support, and clean handover.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-20 bg-white animate-fadeIn">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold mb-6 text-indigo-700">Let’s Connect</h2>
-      <p class="text-gray-700 mb-8">Dreaming up a project? Share your vision—let’s build something extraordinary together.</p>
-      <form class="space-y-6">
-        <input type="text" placeholder="Your Name" class="w-full p-3 border border-indigo-200 rounded focus:border-indigo-400 focus:ring-1 focus:ring-indigo-200 transition" />
-        <input type="email" placeholder="Your Email" class="w-full p-3 border border-indigo-200 rounded focus:border-indigo-400 focus:ring-1 focus:ring-indigo-200 transition" />
-        <textarea placeholder="Your Message" class="w-full p-3 border border-indigo-200 rounded h-32 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-200 transition"></textarea>
-        <button type="submit" class="bg-indigo-600 text-white font-semibold px-8 py-3 rounded hover:bg-indigo-700 transition shadow">
-          Send Message
+  <!-- About & Demo -->
+  <section id="about" class="py-16 px-4 max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 mb-4">Field-Ready Engineering</h2>
+        <p class="text-gray-700 mb-4">
+          ThynkTech Automation Solutions designs and commissions practical automation systems for manufacturing units—combining industrial controls with open, maintainable software tooling.
+        </p>
+        <p class="text-sm text-gray-600">
+          Direct line: <a href="tel:+918167311829" class="font-semibold text-indigo-700">+91 8167311829</a><br />
+          Email: <a href="mailto:thynktech.automation.solutions@gmail.com" class="font-semibold text-indigo-700">thynktech.automation.solutions@gmail.com</a>
+        </p>
+      </div>
+      <div class="rounded-xl overflow-hidden border border-gray-200 bg-black shadow">
+        <video src="/videos/automation-demo.mp4" controls playsinline preload="metadata" class="w-full h-auto"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 px-4 bg-slate-100 border-t border-gray-200">
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">Scope Your Next Line Upgrade</h2>
+      <p class="text-sm text-gray-600 mb-6">
+        Share your machine specs, BOM, target throughput, or bottleneck for a technical proposal.
+      </p>
+      <form action="mailto:thynktech.automation.solutions@gmail.com" method="post" enctype="text/plain" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" name="name" required placeholder="Your Name / Company" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+          <input type="email" name="email" required placeholder="Work Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+        </div>
+        <textarea name="requirements" required placeholder="PLC/HMI model, panel specs, target cycle time, or issue..." class="w-full p-3 border border-gray-300 rounded-lg h-32 focus:outline-none focus:border-indigo-600"></textarea>
+        <button type="submit" class="bg-indigo-700 text-white font-semibold px-7 py-3 rounded-lg hover:bg-indigo-800 transition">
+          Send Inquiry
         </button>
       </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-900 text-white py-8 text-center animate-fadeIn">
-    <div class="flex justify-center space-x-6 mb-2">
-      <a href="https://github.com/Souvik-rgb" class="hover:text-yellow-300" target="_blank" aria-label="GitHub">
-        <svg class="inline h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.6-3.8-1.6-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8-1.3 1.8-1.7-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2.9-.2 1.8-.3 2.7-.3.9 0 1.8.1 2.7.3 2.2-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.7.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8 1.2 1 .7 1.6 1.8 1.7 1.6.1 3.3-.1 3.3-.1v2c0 .4.2.7.8.6C20.7 21.3 24 17.1 24 12c0-6.3-5.2-11.5-12-11.5z"/></svg>
-      </a>
-      <!-- Add more social links if needed -->
+  <footer class="bg-slate-900 text-slate-300 py-8 px-4 text-center text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 ThynkTech Automation Solutions. All rights reserved.</p>
+      <div class="flex items-center space-x-5">
+        <a href="https://github.com/Souvik-rgb" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a>
+        <a href="mailto:thynktech.automation.solutions@gmail.com" class="hover:text-white">Email</a>
+      </div>
     </div>
-    <p>&copy; 2025 Thynk Tech. Crafted with imagination and automation.</p>
   </footer>
 </body>
 </html>
