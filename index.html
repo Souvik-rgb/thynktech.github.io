@@ -9,43 +9,59 @@
   <link rel="icon" href="/logo.png" type="image/png" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #0b0d0c;
+      --surface-dark: #141816;
+      --olive: #4b5320;
+      --olive-light: #6b7436;
+      --accent-red: #b91c1c;
+      --accent-red-hover: #dc2626;
+    }
+    body { background-color: var(--bg-black); color: #f4f4f5; }
+    .bg-olive { background-color: var(--olive); }
+    .border-olive { border-color: var(--olive); }
+    .text-olive-light { color: #a3b15b; }
+    .bg-crimson { background-color: var(--accent-red); }
+    .bg-crimson:hover { background-color: var(--accent-red-hover); }
+  </style>
 </head>
-<body class="bg-slate-50 text-gray-800 font-sans antialiased">
+<body class="font-sans antialiased">
   <!-- Header -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+  <header class="bg-black border-b border-olive sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
       <a href="#top" class="flex items-center space-x-3">
-        <img src="/logo.png" alt="ThynkTech Automation Solutions Logo" class="h-10 w-auto" />
-        <span class="text-xl sm:text-2xl font-bold text-indigo-800 tracking-tight">
-          ThynkTech Automation
+        <img src="/logo.png" alt="ThynkTech Automation Solutions Logo" class="h-10 w-auto rounded" />
+        <span class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          ThynkTech <span class="text-olive-light">Automation</span>
         </span>
       </a>
-      <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-700">
-        <a href="#services" class="hover:text-indigo-700 transition">Services</a>
-        <a href="#process" class="hover:text-indigo-700 transition">How We Work</a>
-        <a href="#about" class="hover:text-indigo-700 transition">About</a>
-        <a href="#contact" class="hover:text-indigo-700 transition">Request Quote</a>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-300">
+        <a href="#services" class="hover:text-red-400 transition">Services</a>
+        <a href="#process" class="hover:text-red-400 transition">How We Work</a>
+        <a href="#about" class="hover:text-red-400 transition">About</a>
+        <a href="#contact" class="hover:text-red-400 transition">Request Quote</a>
       </nav>
     </div>
   </header>
 
   <!-- Hero -->
-  <section id="top" class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-blue-800 text-white py-20 px-4">
+  <section id="top" class="py-20 px-4 border-b border-olive" style="background: linear-gradient(135deg, #0b0d0c 0%, #242914 55%, #3b0d0d 100%);">
     <div class="max-w-4xl mx-auto text-center">
-      <p class="uppercase tracking-widest text-xs font-semibold text-indigo-200 mb-3">
+      <p class="uppercase tracking-widest text-xs font-semibold text-red-400 mb-3">
         B2B Industrial Automation &amp; Controls
       </p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-5">
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight text-white mb-5">
         Industrial Automation Built for Uptime
       </h1>
-      <p class="text-lg sm:text-xl text-indigo-100 max-w-2xl mx-auto mb-8">
+      <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto mb-8">
         Custom PLC &amp; HMI engineering, control panels, and SCADA/IIoT integration for manufacturing plants.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="#contact" class="bg-yellow-400 text-slate-900 font-semibold px-7 py-3 rounded-lg hover:bg-yellow-300 transition">
+        <a href="#contact" class="bg-crimson text-white font-semibold px-7 py-3 rounded-lg transition">
           Request an ROI Quote
         </a>
-        <a href="tel:+918167311829" class="border border-white/40 text-white font-semibold px-7 py-3 rounded-lg hover:bg-white/10 transition">
+        <a href="tel:+918167311829" class="border border-olive-light text-olive-light font-semibold px-7 py-3 rounded-lg hover:bg-olive hover:text-white transition" style="border-color: #6b7436;">
           Book a Free Technical Audit
         </a>
       </div>
@@ -55,56 +71,56 @@
   <!-- Services -->
   <section id="services" class="py-16 px-4 max-w-7xl mx-auto">
     <div class="text-center max-w-2xl mx-auto mb-12">
-      <h2 class="text-3xl font-bold text-slate-900 mb-3">Core Engineering Capabilities</h2>
-      <p class="text-gray-600">
+      <h2 class="text-3xl font-bold text-white mb-3">Core Engineering Capabilities</h2>
+      <p class="text-gray-400">
         Tailored to each client’s line using PLC, HMI, panel retrofits, and practical telemetry.
       </p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
-      <a href="/industrial-automation.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
-        <h3 class="text-lg font-bold text-indigo-800 mb-2">PLC, HMI &amp; Control Panels</h3>
-        <p class="text-sm text-gray-600">
+      <a href="/industrial-automation.html" class="p-6 rounded-xl border border-olive hover:border-red-600 transition block" style="background-color: #141816;">
+        <h3 class="text-lg font-bold text-white mb-2">PLC, HMI &amp; Control Panels</h3>
+        <p class="text-sm text-gray-300">
           Logic programming, commissioning, operator interfaces, and panel upgrades built to cut unplanned downtime.
         </p>
       </a>
 
-      <a href="/Smart-factory-conveyor.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
-        <h3 class="text-lg font-bold text-indigo-800 mb-2">Conveyor &amp; Process Lines</h3>
-        <p class="text-sm text-gray-600">
+      <a href="/Smart-factory-conveyor.html" class="p-6 rounded-xl border border-olive hover:border-red-600 transition block" style="background-color: #141816;">
+        <h3 class="text-lg font-bold text-white mb-2">Conveyor &amp; Process Lines</h3>
+        <p class="text-sm text-gray-300">
           Sensors, drives, and automated sequences tuned for cycle-time consistency and floor safety.
         </p>
       </a>
 
-      <a href="/iot-monitoring.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
-        <h3 class="text-lg font-bold text-indigo-800 mb-2">SCADA &amp; IIoT Telemetry</h3>
-        <p class="text-sm text-gray-600">
+      <a href="/iot-monitoring.html" class="p-6 rounded-xl border border-olive hover:border-red-600 transition block" style="background-color: #141816;">
+        <h3 class="text-lg font-bold text-white mb-2">SCADA &amp; IIoT Telemetry</h3>
+        <p class="text-sm text-gray-300">
           Real-time line visibility, alarm tracking, and energy/OEE monitoring across plant assets.
         </p>
       </a>
 
-      <a href="/custom-robotics.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
-        <h3 class="text-lg font-bold text-indigo-800 mb-2">Custom Robotics &amp; Cells</h3>
-        <p class="text-sm text-gray-600">
+      <a href="/custom-robotics.html" class="p-6 rounded-xl border border-olive hover:border-red-600 transition block" style="background-color: #141816;">
+        <h3 class="text-lg font-bold text-white mb-2">Custom Robotics &amp; Cells</h3>
+        <p class="text-sm text-gray-300">
           Application-specific motion, inspection, and prototype automation engineered for maintainability.
         </p>
       </a>
 
-      <a href="/home-automation.html" class="bg-white p-6 rounded-xl border border-gray-200 hover:border-indigo-500 hover:shadow-md transition block">
-        <h3 class="text-lg font-bold text-indigo-800 mb-2">Smart Facility &amp; Controls</h3>
-        <p class="text-sm text-gray-600">
+      <a href="/home-automation.html" class="p-6 rounded-xl border border-olive hover:border-red-600 transition block" style="background-color: #141816;">
+        <h3 class="text-lg font-bold text-white mb-2">Smart Facility &amp; Controls</h3>
+        <p class="text-sm text-gray-300">
           Embedded ESP32, Python, and connected monitoring solutions for offices and light facilities.
         </p>
       </a>
 
-      <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-200 flex flex-col justify-between">
+      <div class="p-6 rounded-xl border border-red-700 flex flex-col justify-between" style="background-color: #241212;">
         <div>
-          <h3 class="text-lg font-bold text-indigo-900 mb-2">Complimentary Site Audit</h3>
-          <p class="text-sm text-indigo-800">
+          <h3 class="text-lg font-bold text-red-400 mb-2">Complimentary Site Audit</h3>
+          <p class="text-sm text-gray-200">
             Share your BOM or bottleneck for a feasibility review and payback estimate before capex approval.
           </p>
         </div>
-        <a href="#contact" class="mt-4 inline-block text-sm font-semibold text-indigo-700 hover:underline">
+        <a href="#contact" class="mt-4 inline-block text-sm font-semibold text-white hover:text-red-300">
           Scope your upgrade →
         </a>
       </div>
@@ -112,28 +128,28 @@
   </section>
 
   <!-- Process -->
-  <section id="process" class="py-16 px-4 bg-white border-y border-gray-200">
+  <section id="process" class="py-16 px-4 border-y border-olive" style="background-color: #141816;">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl font-bold text-slate-900 text-center mb-10">A Full-Service Delivery Model</h2>
+      <h2 class="text-3xl font-bold text-white text-center mb-10">A Full-Service Delivery Model</h2>
       <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 rounded-xl bg-slate-50 border border-gray-200">
-          <p class="text-xs font-bold uppercase text-indigo-700 mb-1">01 · Consult</p>
-          <h3 class="text-xl font-bold mb-2">Automation Consults</h3>
-          <p class="text-sm text-gray-600">
+        <div class="p-6 rounded-xl bg-black border border-olive">
+          <p class="text-xs font-bold uppercase text-red-400 mb-1">01 · Consult</p>
+          <h3 class="text-xl font-bold text-white mb-2">Automation Consults</h3>
+          <p class="text-sm text-gray-300">
             Line walk-throughs, spec review, and complimentary technical consultation focused on reliability.
           </p>
         </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-gray-200">
-          <p class="text-xs font-bold uppercase text-indigo-700 mb-1">02 · Study</p>
-          <h3 class="text-xl font-bold mb-2">Process &amp; BOM Study</h3>
-          <p class="text-sm text-gray-600">
+        <div class="p-6 rounded-xl bg-black border border-olive">
+          <p class="text-xs font-bold uppercase text-red-400 mb-1">02 · Study</p>
+          <h3 class="text-xl font-bold text-white mb-2">Process &amp; BOM Study</h3>
+          <p class="text-sm text-gray-300">
             Architecture, I/O mapping, safety interlocks, and clear bill-of-materials transparency.
           </p>
         </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-gray-200">
-          <p class="text-xs font-bold uppercase text-indigo-700 mb-1">03 · ROI</p>
-          <h3 class="text-xl font-bold mb-2">Quotations with ROI</h3>
-          <p class="text-sm text-gray-600">
+        <div class="p-6 rounded-xl bg-black border border-olive">
+          <p class="text-xs font-bold uppercase text-red-400 mb-1">03 · ROI</p>
+          <h3 class="text-xl font-bold text-white mb-2">Quotations with ROI</h3>
+          <p class="text-sm text-gray-300">
             Actionable proposals with payback estimates, commissioning support, and clean handover.
           </p>
         </div>
@@ -145,35 +161,36 @@
   <section id="about" class="py-16 px-4 max-w-5xl mx-auto">
     <div class="grid md:grid-cols-2 gap-10 items-center">
       <div>
-        <h2 class="text-3xl font-bold text-slate-900 mb-4">Field-Ready Engineering</h2>
-        <p class="text-gray-700 mb-4">
+        <h2 class="text-3xl font-bold text-white mb-4">Field-Ready Engineering</h2>
+        <p class="text-gray-300 mb-4">
           ThynkTech Automation Solutions designs and commissions practical automation systems for manufacturing units—combining industrial controls with open, maintainable software tooling.
         </p>
-        <p class="text-sm text-gray-600">
-          Direct line: <a href="tel:+918167311829" class="font-semibold text-indigo-700">+91 8167311829</a><br />
-          Email: <a href="mailto:thynktech.automation.solutions@gmail.com" class="font-semibold text-indigo-700">thynktech.automation.solutions@gmail.com</a>
+        <p class="text-sm text-gray-300">
+          Direct line: <a href="tel:+918167311829" class="font-semibold text-red-400">+91 8167311829</a><br />
+          Email: <a href="mailto:thynktech.automation.solutions@gmail.com" class="font-semibold text-olive-light">thynktech.automation.solutions@gmail.com</a>
         </p>
       </div>
-      <div class="rounded-xl overflow-hidden border border-gray-200 bg-black shadow">
+      <div class="rounded-xl overflow-hidden border border-olive bg-black shadow">
         <video src="/videos/automation-demo.mp4" controls playsinline preload="metadata" class="w-full h-auto"></video>
       </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="py-16 px-4 bg-slate-100 border-t border-gray-200">
-    <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
-      <h2 class="text-2xl font-bold text-slate-900 mb-2">Scope Your Next Line Upgrade</h2>
-      <p class="text-sm text-gray-600 mb-6">
+  <section id="contact" class="py-16 px-4 border-t border-olive" style="background-color: #141816;">
+    <div class="max-w-3xl mx-auto p-8 rounded-2xl border border-olive bg-black">
+      <h2 class="text-2xl font-bold text-white mb-2">Scope Your Next Line Upgrade</h2>
+      <p class="text-sm text-gray-400 mb-6">
         Share your machine specs, BOM, target throughput, or bottleneck for a technical proposal.
       </p>
+      <!-- Replace action with your Formspree endpoint (https://formspree.io/f/YOUR_ID) for direct submissions -->
       <form action="mailto:thynktech.automation.solutions@gmail.com" method="post" enctype="text/plain" class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
-          <input type="text" name="name" required placeholder="Your Name / Company" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" />
-          <input type="email" name="email" required placeholder="Work Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600" />
+          <input type="text" name="name" required placeholder="Your Name / Company" class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg focus:outline-none focus:border-red-500" />
+          <input type="email" name="email" required placeholder="Work Email" class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg focus:outline-none focus:border-red-500" />
         </div>
-        <textarea name="requirements" required placeholder="PLC/HMI model, panel specs, target cycle time, or issue..." class="w-full p-3 border border-gray-300 rounded-lg h-32 focus:outline-none focus:border-indigo-600"></textarea>
-        <button type="submit" class="bg-indigo-700 text-white font-semibold px-7 py-3 rounded-lg hover:bg-indigo-800 transition">
+        <textarea name="requirements" required placeholder="PLC/HMI model, panel specs, target cycle time, or issue..." class="w-full p-3 bg-gray-900 text-white border border-olive rounded-lg h-32 focus:outline-none focus:border-red-500"></textarea>
+        <button type="submit" class="bg-crimson text-white font-semibold px-7 py-3 rounded-lg transition">
           Send Inquiry
         </button>
       </form>
@@ -181,7 +198,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-300 py-8 px-4 text-center text-sm">
+  <footer class="bg-black border-t border-olive text-gray-400 py-8 px-4 text-center text-sm">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <p>© 2026 ThynkTech Automation Solutions. All rights reserved.</p>
       <div class="flex items-center space-x-5">
